@@ -27,9 +27,9 @@
       return 'Worker isteğine ulaşılamadı. Worker adresini, CORS ALLOWED_ORIGIN değerini ve internet bağlantısını kontrol et.';
     return msg;
   }
-  async function api(path, body, auth = true) {
+  async function api(path, body, auth = true, extraHeaders = {}) {
     if (!base || !/^https:\/\//i.test(base)) throw new Error('config.js içinde geçerli HTTPS Worker adresi bulunamadı.');
-    const headers = { Accept: 'application/json' };
+    const headers = { Accept: 'application/json', ...extraHeaders };
     if (body !== undefined) headers['Content-Type'] = 'application/json';
     if (auth && token) headers.Authorization = `Bearer ${token}`;
     let response;
@@ -130,7 +130,15 @@
   });
 
   const adminSubmit = (id, path, make) => bindForm(id, async form => {
-    await api(path, make(form)); message('adminMessage', 'İşlem başarıyla tamamlandı.', true);
+    const payload = make(form);
+    if (id === 'refForm') {
+      const secret = window.prompt('Cloudflare REFERENCE_ADMIN_SECRET değerini gir:');
+      if (!secret) throw new Error('Referans yönetim anahtarı girilmedi.');
+      await api(path, payload, true, { 'X-Reference-Admin-Secret': secret });
+    } else {
+      await api(path, payload);
+    }
+    message('adminMessage', 'İşlem başarıyla tamamlandı.', true);
   });
   adminSubmit('refForm', '/admin/references', f => ({ code: f.get('code'), maxUses: Number(f.get('maxUses')) }));
   adminSubmit('balanceForm', '/admin/users/balance', f => ({ uid: f.get('uid'), balance: Number(f.get('balance')) }));
