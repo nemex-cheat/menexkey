@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#18070d"><title>MENEX KEY SYSTEM</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient"></div>
+  <header class="topbar"><div class="brand"><span class="brand-mark">M</span><span>MENEX <b>KEY SYSTEM</b></span></div><div class="server" aria-live="polite"><i id="serverDot"></i><span id="serverText">Sunucu kontrol ediliyor</span></div></header>
+  <main class="shell">
+    <section id="authView" class="auth-grid">
+      <div class="intro"><div class="eyebrow">LICENSE MANAGEMENT PLATFORM</div><h1>Kontrol<br><em>sende.</em></h1><p>KEY lisanslarını, cihaz limitlerini ve hesap bakiyeni tek panelden yönet.</p><div class="intro-line"></div><small>MENEX • SECURE LICENSE GATEWAY</small></div>
+      <div class="panel auth-panel">
+        <div class="tabs"><button class="tab active" data-tab="login">Giriş yap</button><button class="tab" data-tab="register">Kayıt ol</button></div>
+        <form id="loginForm" class="form"><label>KULLANICI ADI<input name="username" autocomplete="username" minlength="3" maxlength="24" required placeholder="Kullanıcı adın"></label><label>ŞİFRE<input name="password" type="password" autocomplete="current-password" required placeholder="Şifren"></label><button class="primary" type="submit">Giriş yap <span>↗</span></button></form>
+        <form id="registerForm" class="form hidden"><label>KULLANICI ADI<input name="username" autocomplete="username" minlength="3" maxlength="24" required placeholder="3-24 karakter"></label><label>ŞİFRE<input name="password" type="password" autocomplete="new-password" minlength="8" required placeholder="En az 8 karakter"></label><label>REFERANS KODU<input name="referenceCode" required placeholder="Referans kodun"></label><button class="primary" type="submit">Hesap oluştur <span>↗</span></button></form>
+        <p class="notice" id="authMessage" role="status"></p>
+      </div>
+    </section>
+    <section id="appView" class="hidden">
+      <div class="welcome"><div><div class="eyebrow">CONTROL CENTER</div><h1>Hoş geldin, <span id="usernameLabel">Kullanıcı</span></h1><p>Lisans ve hesap işlemlerini buradan yönetebilirsin.</p></div><button id="logoutBtn" class="ghost">Çıkış yap</button></div>
+      <div class="stats"><article class="stat"><span>BAKİYE</span><strong id="balanceValue">0</strong><small>KEY oluşturma kredisi</small></article><article class="stat"><span>HESAP DURUMU</span><strong class="green">AKTİF</strong><small>Hesabın kullanılabilir durumda</small></article><article class="stat"><span>YETKİ</span><strong id="roleValue">USER</strong><small>Hesap rolü</small></article></div>
+      <div class="content-grid"><section class="panel"><div class="section-head"><div><div class="eyebrow">LICENSE CENTER</div><h2>Yeni KEY oluştur</h2></div><span class="pill">CREATE</span></div>
+        <form id="keyForm" class="form"><label>KEY ADI<input name="name" maxlength="64" required placeholder="Örn. MENEX VIP"></label><div class="two"><label>SÜRE<select name="durationDays"><option value="1">1 Gün</option><option value="7" selected>7 Gün</option><option value="30">30 Gün</option><option value="0">Sınırsız</option></select></label><label>CİHAZ LİMİTİ<input name="limit" type="number" min="1" max="20" value="1" required></label></div><label>NOT <input name="note" maxlength="300" placeholder="İsteğe bağlı"></label><button class="primary" type="submit">KEY oluştur <span>＋</span></button></form><div id="createdKey" class="created hidden"><small>OLUŞTURULAN KEY</small><code id="createdKeyValue"></code><button id="copyKey" class="ghost">Kopyala</button></div><p class="notice" id="keyMessage" role="status"></p>
+      </section>
+      <section class="panel"><div class="section-head"><div><div class="eyebrow">ACCOUNT</div><h2>Hesap bilgileri</h2></div><span class="pill">PROFILE</span></div><div class="detail"><span>Kullanıcı adı</span><b id="profileName">-</b></div><div class="detail"><span>Kullanıcı ID</span><b id="profileUid">-</b></div><div class="detail"><span>Sunucu</span><b id="apiLabel">Yapılandırılıyor</b></div><div class="detail"><span>Veri deposu</span><b>Firebase Realtime</b></div><p class="muted">KEY doğrulaması ve hesap işlemleri API sunucusu üzerinden gerçekleştirilir.</p></section></div>
+      <section id="adminPanel" class="panel hidden admin-panel"><div class="section-head"><div><div class="eyebrow">ADMINISTRATION</div><h2>Yönetici araçları</h2></div><span class="pill red">ADMIN</span></div><div class="admin-grid">
+        <form id="refForm" class="form"><h3>Referans kodu ekle</h3><label>KOD<input name="code" required maxlength="64" placeholder="MENEX2026"></label><label>MAKSİMUM KULLANIM<input name="maxUses" type="number" min="1" value="10" required></label><button class="secondary" type="submit">Referans oluştur</button></form>
+        <form id="balanceForm" class="form"><h3>Bakiye düzenle</h3><label>KULLANICI UID<input name="uid" required placeholder="Kullanıcı UID"></label><label>YENİ BAKİYE<input name="balance" type="number" min="0" required></label><button class="secondary" type="submit">Bakiyeyi kaydet</button></form>
+        <form id="banForm" class="form"><h3>Hesap engelle / aç</h3><label>KULLANICI UID<input name="uid" required></label><label>DURUM<select name="banned"><option value="true">Engelle</option><option value="false">Engeli kaldır</option></select></label><button class="secondary" type="submit">Durumu güncelle</button></form>
+        <form id="revokeForm" class="form"><h3>KEY pasifleştir</h3><label>KEY<input name="key" required></label><button class="secondary" type="submit">KEY'i pasifleştir</button></form>
+        <form id="resetForm" class="form"><h3>HWID sıfırla</h3><label>KEY<input name="key" required></label><button class="secondary" type="submit">Cihazları sıfırla</button></form>
+      </div><p class="notice" id="adminMessage" role="status"></p></section>
+    </section>
+    <footer>© 2026 MENEX KEY SYSTEM <span>LICENSE MANAGEMENT</span></footer>
+  </main>
+  <script src="config.js?v=3"></script><script src="app.js?v=3"></script>
+</body></html>
